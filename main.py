@@ -6,9 +6,17 @@ Given a string text, return true if it is a palindrome, or false otherwise.
 For this question, letters are NOT case-sensitive, for example, "LEVeL" is a palindrome.
 """
 def is_palindrome(text):
-    # Change here so it works correctly
-
-    return True
+    # 1) Ignore symbols
+    clean_text = ''
+    for letter in text:
+        if letter.isalnum():
+            clean_text = clean_text + letter
+    # 2) Convert to uppercase
+    clean_text = clean_text.upper()
+    # 3) Remove spaces
+    clean_text = clean_text.replace(' ', '')
+    # 4) Check if forward equals backward
+    return clean_text == clean_text[::-1]
 
 
 if __name__ == '__main__':
